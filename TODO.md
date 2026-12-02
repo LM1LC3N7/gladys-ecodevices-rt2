@@ -444,3 +444,19 @@ Still open, to ask on the forum (short, in French):
 - Open: cce66's raw `Index=all` (asked in #28) to know which variant his RT2
   answers; `Index=T` is sent again at every round while it fails or holds no
   tore key (review r1, minor 2: remember the failure for the session).
+
+## Decisions, cost of the energy (2026-12-02, cce66's #33)
+
+- No tariff field: the core computes the 30-minute consumption from each
+  `energy-sensor/index` (`calculateEnergyFromIndex`) and its cost from the
+  energy contract of the root meter (`calculateCostFrom`, specs
+  `energy-contracts.md` and `energy-hierarchy.md`); without a contract it
+  writes no cost (not 0); the contract editor refuses a negative price
+  (`tariff.validate.js`, `price: min(0)`). The derived features are the
+  core's: an integration never publishes them. The guide and the intro of
+  the configuration send the user to Energy Monitoring > Contracts.
+- Peak / off-peak: the core prices by the hours of the contract, not by
+  `PTEC`. Possible later: a 30-minute tariff calendar fed from `PTEC` through
+  the `energy_contracts` capability (Gladys spec
+  `external-integrations/capabilities/energy-contracts.md`), only if a user
+  asks for it (hours that differ from the contract).

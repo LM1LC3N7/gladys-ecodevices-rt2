@@ -242,3 +242,46 @@ test('supported_options under the rules of the core (none published here; the co
     }
   }
 });
+
+// The cost of the energy belongs to the core (cce66, t/11448 #33): Gladys
+// derives a 30-minute consumption and its cost from each `energy-sensor` /
+// `index` (addEnergyFeatures, server/services/energy-monitoring) and prices it
+// with the energy contract of the meter the device hangs under
+// (docs/specs/energy-contracts.md, energy-hierarchy.md). An integration never
+// publishes those derived features (getDiscoveredDevices drops them), and a
+// price kept here would be a second tariff, never used by the core.
+test('costs: no price in the configuration, no consumption nor cost feature, the indexes the core prices', async () => {
+  const { buildDevice } = await import('../src/devices.js');
+  const { FEATURES } = await import('../src/constants.js');
+  const { createFakeGladys } = await import('@gladysassistant/integration-sdk/testing');
+  const gladys = createFakeGladys({ selector: 'rt2' });
+  for (const field of manifest.config_schema) {
+    assert.doesNotMatch(field.key, /price|tarif|cost|cout|kwh|euro/i, field.key);
+  }
+  const derived = [
+    'thirty-minutes-consumption',
+    'thirty-minutes-consumption-cost',
+    'daily-consumption',
+    'daily-consumption-cost',
+  ];
+  const types = new Map();
+  for (const feature of Object.values(FEATURES)) {
+    const target = { code: 'tore1', kind: 'meter', n: 1, feature };
+    for (const f of buildDevice(gladys, target, { language: 'fr' }).features) {
+      assert.ok(!derived.includes(f.type), `${feature}: ${f.category}/${f.type}`);
+      assert.doesNotMatch(f.unit ?? '', /euro|dollar|currency/);
+      types.set(feature, `${f.category}/${f.type}/${f.unit}`);
+    }
+  }
+  // what the core turns into a consumption and a cost: a cumulative index in kWh, kept in history
+  assert.equal(types.get(FEATURES.ENERGY), 'energy-sensor/index/kilowatt-hour');
+  for (const code of ['ti1', 'tore1', 'c1']) {
+    const target = { code, kind: 'meter', n: 1, feature: FEATURES.ENERGY };
+    const [f] = buildDevice(gladys, target, { language: 'fr' }).features;
+    assert.equal(f.keep_history, true, code);
+  }
+  // and the configuration screen sends the user to the contracts of Gladys
+  const intro = manifest.config_schema.find((f) => f.key === 'intro').description;
+  assert.match(intro.fr, /Suivi de l’énergie.*Contrats/);
+  assert.match(intro.en, /Energy Monitoring.*Contracts/);
+});

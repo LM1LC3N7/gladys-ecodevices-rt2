@@ -10,6 +10,19 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+### Documentation
+
+- 30-minute consumption and cost (cce66, t/11448 #33): no price field in the
+  integration, by design. Gladys derives the 30-minute consumption and its
+  cost from the published indexes and prices them with the energy contract
+  of the meter (Integrations > Energy Monitoring > Contracts, Gladys 5.2 or
+  later; peak / off-peak hours set there); a price kept here would be a
+  second tariff the core never uses. The guide says how to create the
+  contract on the teleinformation index, attach the clamps and counters to
+  it and price the past half hours; the configuration screen says it in one
+  sentence. A test keeps price keys and consumption or cost features out of
+  the integration.
+
 ## [0.4.0] - 2026-11-24
 
 ### Added

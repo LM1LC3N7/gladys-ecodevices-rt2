@@ -11,6 +11,9 @@ pilot-wire zones of the X-4FP, X-THL sensors, the teleinformation details
   two clicks.
 - Pilot wire: Off and Frost protection go first, without any option; Eco and
   Comfort are off by default.
+- Cost: no price to enter here; Gladys prices the 30-minute consumption of
+  the indexes with the energy contract you create in Energy Monitoring >
+  Contracts.
 - Relays: read only unless listed in "Relays Gladys may drive".
 - The API key is never written in the logs nor in `/data`.
 - Each Eco-Devices keeps its devices (known by its address and port, the API

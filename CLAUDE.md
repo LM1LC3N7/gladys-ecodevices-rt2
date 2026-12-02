@@ -89,6 +89,11 @@ read back.
   /data (its address and port: the API gives no MAC); any command, value,
   guard or Discover entry goes only when the Eco-Devices read is the owner
   (see "Identity" in src/app.js and TODO.md).
+- **No price, no cost here**: Gladys derives the 30-minute consumption and
+  its cost from the published `energy-sensor/index` and prices them with the
+  energy contract of the meter (Energy Monitoring > Contracts); never publish
+  a consumption or cost feature, never add a tariff key
+  (`test/manifest.test.js`).
 - **The container rootfs is read-only.** Write only under `/data`.
 - **Versions belong to the Release workflow**; `test/manifest.test.js` checks
   they agree.

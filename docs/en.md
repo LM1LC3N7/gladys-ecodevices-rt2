@@ -213,6 +213,44 @@ published, the index is no longer published at all (its values would be 1000
 times off those of Gladys) and the status says so: put the unit back, or
 delete the device and create it again (its history starts over).
 
+## 30-minute consumption and cost
+
+The integration publishes indexes; Gladys derives from them, per half hour,
+the consumption (kWh) and its cost. So there is **no price to enter in the
+integration**: the tariff is set once in Gladys (5.2 or later), which uses
+it for the other integrations too (plugs, Linky…). A price kept here would
+be a second tariff Gladys would not use.
+
+Gladys adds two features to each energy index (`TI1`, a clamp in
+consumption mode, an electricity pulse counter), "(consumption)" and
+"(cost)":
+
+- the consumption fills itself, per half hour, as soon as the index is
+  published; an index that is not published (a clamp still at 0, an
+  unreadable value) gives none;
+- the cost stays empty as long as no contract prices the device: a missing
+  cost is not a zero cost.
+
+To get the cost:
+
+1. **Integrations > Energy Monitoring > Contracts**: create the contract of
+   your subscription (community catalogue: Base, Peak / off-peak, Tempo…;
+   or a contract entered by hand), with the device of the teleinformation
+   index as its meter (`TI1` in general: the input your meter is wired to).
+   Gladys refuses a negative price. With peak / off-peak hours, tick the
+   peak hours of your contract (on the bill): Gladys prices each half hour
+   from these hours, not from the tariff period (`PTEC`) read by the
+   integration, which stays a text to display or to test in a scene.
+2. **"My Devices" tab**: a clamp or a counter created before the contract
+   is under "Not attached to a meter"; choose its meter. Each attached
+   device has its own cost, computed with the contract of the meter; Gladys
+   does not add them up.
+3. For the half hours already past, if their cost stays empty: the
+   "Calculate cost from the beginning" button of Energy Monitoring.
+
+Only consumed electricity has a cost in Gladys: a clamp in production,
+injection or drawn mode, water and gas have none.
+
 ## Several Eco-Devices RT2
 
 Keep the first one in the top fields, and put the other one in
