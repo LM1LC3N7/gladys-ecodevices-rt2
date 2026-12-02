@@ -10,7 +10,7 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
-### Documentation
+### Changed
 
 - 30-minute consumption and cost (cce66, t/11448 #33): no price field in the
   integration, by design. Gladys derives the 30-minute consumption and its

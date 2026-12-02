@@ -241,9 +241,14 @@ Gladys ajoute à chaque index d’énergie (`TI1`, une pince en consommation, un
 compteur d’impulsions d’électricité) deux fonctionnalités, « (consumption) »
 et « (cost) » :
 
-- la consommation se remplit d’elle-même, par demi-heure, dès que l’index est
-  publié ; un index qui n’est pas publié (une pince restée à 0, une valeur
-  illisible) n’en donne aucune ;
+- la consommation se remplit d’elle-même, par demi-heure, une fois l’index
+  publié : la première valeur arrive au prochain :00 ou :30. Une pince ou un
+  compteur listé après la création de l’appareil n’a ni index ni
+  consommation tant que vous n’avez pas cliqué **« Mettre à jour »** sur lui
+  dans Découverte. Pour les demi-heures passées restées vides : onglet
+  **Paramètres** du Suivi de l’énergie, bouton « Recalculer la
+  consommation ». Un index qui n’est pas publié (une pince restée à 0, une
+  valeur illisible) n’en donne aucune ;
 - le coût reste vide tant qu’aucun contrat ne tarife l’appareil : un coût
   absent n’est pas un coût nul.
 
@@ -254,7 +259,7 @@ Pour avoir le coût :
    heures creuses, Tempo… ; ou un contrat saisi à la main), avec pour
    compteur l’appareil de l’index de téléinformation (`TI1` en général :
    l’entrée où est branché votre compteur). Gladys refuse un prix négatif.
-   En heures pleines / heures creuses, cochez les heures pleines de votre
+   En heures pleines / heures creuses, cochez les heures creuses de votre
    contrat (sur la facture) : Gladys tarifie chaque demi-heure d’après ces
    heures, pas d’après la période tarifaire (`PTEC`) lue par le module, qui
    reste un texte à afficher ou à tester dans une scène.
@@ -262,11 +267,13 @@ Pour avoir le coût :
    contrat est sous « Non rattachés à un compteur » ; choisissez-lui le
    compteur. Chaque appareil rattaché a son propre coût, calculé avec le
    contrat du compteur ; Gladys ne les additionne pas.
-3. Pour les demi-heures déjà passées, si leur coût reste vide : bouton
-   « Calculer le coût depuis le début » du Suivi de l’énergie.
+3. Créer le contrat et rattacher un appareil relancent déjà le calcul. Pour
+   les demi-heures déjà passées dont le coût reste vide : onglet
+   **Paramètres** du Suivi de l’énergie, bouton « Calculer le coût depuis le
+   début ».
 
-Seule l’électricité consommée a un coût dans Gladys : une pince en
-production, en injection ou en soutirage, l’eau et le gaz n’en ont pas.
+Seul un index en mode consommation est tarifé : la production, l’injection,
+le soutirage, l’eau et le gaz n’ont ni consommation par demi-heure ni coût.
 
 ## Plusieurs Eco-Devices RT2
 
