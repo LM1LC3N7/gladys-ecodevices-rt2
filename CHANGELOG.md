@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [0.4.3] - 2026-12-08
+
 ### Changed
 
 - Cover: the official logo of GCE Electronics (with its trademark notice)
@@ -204,7 +206,8 @@ the notes of the version's GitHub Release.
   devices"; a write answer without "product" is taken after the product
   read; a read without it is named in the status.
 
-[Unreleased]: https://github.com/LM1LC3N7/gladys-ecodevices-rt2/compare/v0.4.2...HEAD
+[Unreleased]: https://github.com/LM1LC3N7/gladys-ecodevices-rt2/compare/v0.4.3...HEAD
+[0.4.3]: https://github.com/LM1LC3N7/gladys-ecodevices-rt2/compare/v0.4.2...v0.4.3
 [0.4.2]: https://github.com/LM1LC3N7/gladys-ecodevices-rt2/compare/v0.4.1...v0.4.2
 [0.4.1]: https://github.com/LM1LC3N7/gladys-ecodevices-rt2/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/LM1LC3N7/gladys-ecodevices-rt2/compare/v0.3.0...v0.4.0
