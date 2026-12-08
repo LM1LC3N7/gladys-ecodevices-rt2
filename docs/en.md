@@ -415,3 +415,5 @@ that succeeds.
 - Known by its address and port (see above). One address in two slots: the
   second is not read, the status says so.
 - http only (the Eco-Devices answers over http on the local network).
+
+GCE Electronics and its logo are trademarks of GCE Electronics. This integration is unofficial and is not affiliated with, endorsed or sponsored by GCE Electronics.

@@ -446,3 +446,5 @@ y remet pas. Ils reviennent à la première lecture réussie.
 - Reconnu par son adresse et son port (voir plus haut). Une même adresse dans
   deux emplacements : le second n’est pas lu, l’état le dit.
 - http seulement (l’Eco-Devices répond en http sur le réseau local).
+
+GCE Electronics et son logo sont des marques de GCE Electronics. Cette intégration est non officielle, sans lien avec GCE Electronics ni approuvée par GCE Electronics.

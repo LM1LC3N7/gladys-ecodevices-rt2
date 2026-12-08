@@ -460,3 +460,4 @@ Still open, to ask on the forum (short, in French):
   the `energy_contracts` capability (Gladys spec
   `external-integrations/capabilities/energy-contracts.md`), only if a user
   asks for it (hours that differ from the contract).
+- 2026-12-08 — Logo: permitted; https://www.gce-electronics.com/mentions-legales/ only a general site-content clause (no clause on logos or marks), holder GCE ELECTRONICS read there and in the footer; logo = https://www.gce-electronics.com/wp-content/uploads/2026/08/GCE-electronics-logo-horizontal-V2.png (header logo).
